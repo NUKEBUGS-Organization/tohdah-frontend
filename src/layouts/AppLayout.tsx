@@ -1,3 +1,4 @@
+import { BrandLogo } from '../components/BrandLogo';
 import {
   Anchor,
   AppShell,
@@ -238,16 +239,7 @@ export function AppLayout() {
         <Group justify="space-between" w="100%" wrap="nowrap" gap="md">
           <Group gap="sm" wrap="nowrap">
             <Burger opened={opened} onClick={toggle} hiddenFrom="md" size="sm" />
-            <Text
-              component={RouterLink}
-              to="/"
-              fw={800}
-              fz={18}
-              className="gradient-text"
-              style={{ textDecoration: 'none' }}
-            >
-              Tohdah
-            </Text>
+            <BrandLogo h={36} to="/" />
             <Text fz={12} c={colors.subtleText} visibleFrom="lg">
               Operations
             </Text>

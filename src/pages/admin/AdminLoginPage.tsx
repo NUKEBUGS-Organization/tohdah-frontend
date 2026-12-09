@@ -1,3 +1,4 @@
+import { BrandLogo } from '../../components/BrandLogo';
 import {
   Anchor,
   Button,
@@ -90,6 +91,7 @@ export function AdminLoginPage() {
           <ThemeIcon size={56} radius="xl" color="teal">
             <IconShield size={28} />
           </ThemeIcon>
+          <BrandLogo h={72} />
           <Title order={2}>Admin login</Title>
           <Text c="dimmed" size="sm" ta="center">
             Sign in with your administrator credentials.

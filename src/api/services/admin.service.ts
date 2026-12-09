@@ -81,6 +81,7 @@ export interface AdminListedUser {
   isEmailVerified: boolean;
   isPhoneVerified: boolean;
   isIdVerified: boolean;
+  isSelfieVerified?: boolean;
   rating: number;
   reviewCount: number;
   accountStatus: string;

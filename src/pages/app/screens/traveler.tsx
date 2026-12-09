@@ -856,9 +856,15 @@ export function TravelerTripDetailPage() {
                         </div>
                       </Group>
                       <Group gap="xs">
-                        <Button size="xs" variant="light" color="teal" onClick={() => void accept(b._id)}>
-                          Accept
-                        </Button>
+                        {b.status === 'countered' ? (
+                          <Text size="xs" c="dimmed">
+                            Waiting for sender to accept your counter
+                          </Text>
+                        ) : (
+                          <Button size="xs" variant="light" color="teal" onClick={() => void accept(b._id)}>
+                            Accept
+                          </Button>
+                        )}
                         <Button size="xs" variant="default" onClick={() => void decline(b._id)}>
                           Decline
                         </Button>

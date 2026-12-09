@@ -14,7 +14,7 @@ import { IconMail } from '@tabler/icons-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api, ApiRequestError } from '../api/client';
 import type { ReactNode } from 'react';
-import { BrandWordmark } from '../components/BrandWordmark';
+import { BrandLogo } from '../components/BrandLogo';
 import { PrimaryGradientButton } from '../components/ScreenScaffold';
 import { PublicFooter } from '../components/PublicFooter';
 import { notify } from '../utils/notify';
@@ -53,7 +53,7 @@ export function ForgotPasswordPage() {
         style={{ borderBottom: '1px solid #e2e8f0' }}
       >
         <Group justify="space-between">
-          <BrandWordmark fz={18} />
+          <BrandLogo h={40} to="/" />
           <Group gap="sm">
             <Button component={Link} to="/login" variant="default" size="sm">
               Log in

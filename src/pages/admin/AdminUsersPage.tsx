@@ -31,6 +31,7 @@ import {
   type AdminListedUser,
   type AdminUserDetailResponse,
 } from '../../api/services/admin.service';
+import { trustService } from '../../api/services/trust.service';
 import { notify } from '../../utils/notify';
 import { formatDate, formatDateTime } from './adminHelpers';
 
@@ -110,7 +111,7 @@ export function AdminUsersPage() {
   const [drawerOpened, drawerHandlers] = useDisclosure(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  const { data: detail, isLoading: detailLoading } = useApi(
+  const { data: detail, isLoading: detailLoading, refetch: refetchDetail } = useApi(
     () =>
       selectedId
         ? adminService.getUserDetail(selectedId)
@@ -162,6 +163,17 @@ export function AdminUsersPage() {
       banHandlers.close();
       void refetch();
       drawerHandlers.close();
+    } catch (e) {
+      notify.error(e instanceof Error ? e.message : 'Failed');
+    }
+  };
+
+  const doVerify = async (field: 'email' | 'phone' | 'id' | 'selfie') => {
+    if (!selectedId) return;
+    try {
+      await trustService.verifyUser(selectedId, field);
+      notify.success(`Marked ${field} as verified`);
+      void refetchDetail();
     } catch (e) {
       notify.error(e instanceof Error ? e.message : 'Failed');
     }
@@ -446,6 +458,23 @@ export function AdminUsersPage() {
                   <Text fz={12}>Email {du.isEmailVerified ? '✓' : '✗'}</Text>
                   <Text fz={12}>Phone {du.isPhoneVerified ? '✓' : '✗'}</Text>
                   <Text fz={12}>ID {du.isIdVerified ? '✓' : '✗'}</Text>
+                  <Text fz={12}>Selfie {du.isSelfieVerified ? '✓' : '✗'}</Text>
+                </Group>
+                <Group gap={6} mt={4}>
+                  {(
+                    [
+                      ['email', du.isEmailVerified],
+                      ['phone', du.isPhoneVerified],
+                      ['id', du.isIdVerified],
+                      ['selfie', du.isSelfieVerified],
+                    ] as const
+                  )
+                    .filter(([, done]) => !done)
+                    .map(([field]) => (
+                      <Button key={field} size="compact-xs" variant="light" onClick={() => void doVerify(field)}>
+                        Verify {field}
+                      </Button>
+                    ))}
                 </Group>
               </Stack>
             </Group>

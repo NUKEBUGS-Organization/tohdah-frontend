@@ -1,3 +1,4 @@
+import { BrandLogo } from '../components/BrandLogo';
 import {
   AppShell,
   Avatar,
@@ -8,7 +9,6 @@ import {
   ScrollArea,
   Text,
   TextInput,
-  Title,
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import {
@@ -125,10 +125,8 @@ export function AdminLayout() {
       <AppShell.Navbar p="md">
         <Group justify="space-between" mb="lg" px={4}>
           <Box>
-            <Title order={5} c="#f8fafc" fz={16} lh={1.25}>
-              Tohdah
-            </Title>
-            <Text fz={11} c="slate.4">
+            <BrandLogo tone="white" h={44} />
+            <Text fz={11} c="slate.4" mt={4}>
               Admin
             </Text>
           </Box>

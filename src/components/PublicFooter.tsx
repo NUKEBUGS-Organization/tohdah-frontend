@@ -1,4 +1,5 @@
 import { Anchor, Group, Text } from '@mantine/core';
+import { BrandLogo } from './BrandLogo';
 
 export function PublicFooter() {
   return (
@@ -13,9 +14,12 @@ export function PublicFooter() {
         background: '#f8fafc',
       }}
     >
-      <Text fz={14} c="#64748b">
-        © 2024 Tohdah Logistics. All rights reserved.
-      </Text>
+      <Group gap="sm" wrap="nowrap">
+        <BrandLogo kind="mark" h={28} />
+        <Text fz={14} c="#64748b">
+          © {new Date().getFullYear()} Tohdah™. All rights reserved.
+        </Text>
+      </Group>
       <Group gap={24}>
         <Anchor fz={14} c="#64748b" href="#">
           Privacy Policy

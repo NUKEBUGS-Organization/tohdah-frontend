@@ -1,4 +1,5 @@
-import { Center, Loader, Stack, Text } from '@mantine/core';
+import { BrandLogo } from './components/BrandLogo';
+import { Center, Loader, Stack } from '@mantine/core';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AdminRoute, GuestRoute, ProtectedRoute } from './components/ProtectedRoute';
 import { useAuth } from './context/AuthContext';
@@ -37,14 +38,7 @@ export default function App() {
     return (
       <Center h="100vh" style={{ background: '#1E2A4A' }}>
         <Stack align="center" gap="md">
-          <Text
-            fw={800}
-            size="xl"
-            variant="gradient"
-            gradient={{ from: '#00C9A7', to: '#2D86FF', deg: 90 }}
-          >
-            Tohdah
-          </Text>
+          <BrandLogo tone="white" h={96} />
           <Loader color="teal" size="md" />
         </Stack>
       </Center>

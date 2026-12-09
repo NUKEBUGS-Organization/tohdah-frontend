@@ -1,3 +1,5 @@
+import { SignupCounter } from '../components/SignupCounter';
+import { BrandLogo } from '../components/BrandLogo';
 import { Box, Button, Group, Stack, Text, Title } from '@mantine/core';
 import { useNavigate } from 'react-router-dom';
 
@@ -41,9 +43,7 @@ export function SplashPage() {
       />
 
       <Group justify="space-between" px={48} py={24} style={{ position: 'relative', zIndex: 1 }}>
-        <Text fw={800} size="xl" c="white">
-          Tohdah
-        </Text>
+        <BrandLogo tone="white" h={52} />
         <Button variant="subtle" c="white" onClick={() => navigate('/login')}>
           Log in
         </Button>
@@ -125,8 +125,8 @@ export function SplashPage() {
         </Group>
 
         <Group gap={48} justify="center">
+          <SignupCounter />
           {[
-            { value: '50K+', label: 'Travelers' },
             { value: '180+', label: 'Countries' },
             { value: '99%', label: 'Safe delivery' },
           ].map((stat) => (

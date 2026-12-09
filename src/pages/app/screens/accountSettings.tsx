@@ -293,6 +293,24 @@ export function SettingsHelpCenterPage() {
             Card payments are processed securely via Stripe when you confirm a booking. Your card details are handled by Stripe and are not stored on Tohdah servers.
           </Accordion.Panel>
         </Accordion.Item>
+        <Accordion.Item value="get-paid">
+          <Accordion.Control>How do I get paid?</Accordion.Control>
+          <Accordion.Panel>
+            <Stack gap="xs">
+              <Text size="sm">
+                When you deliver an item as a traveler, the sender&apos;s payment is held securely in
+                escrow and released to you once the delivery is confirmed.
+              </Text>
+              <Text size="sm" fw={600}>
+                Payout methods
+              </Text>
+              <Text size="sm">
+                You will get paid by PayPal, Razorpay, Remitly or WiPay, according to your supported
+                region. The payout options available to you depend on the country of your account.
+              </Text>
+            </Stack>
+          </Accordion.Panel>
+        </Accordion.Item>
       </Accordion>
     </Stack>
   );

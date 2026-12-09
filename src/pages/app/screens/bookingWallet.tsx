@@ -191,6 +191,8 @@ export function BookingConfirmPage() {
   const showTravelerActions =
     isTraveler &&
     (booking.status === 'pending_acceptance' || booking.status === 'countered');
+  // Only the requester (sender) may accept the traveler's counter-offer.
+  const showRequesterCounterActions = isRequester && booking.status === 'countered';
 
   return (
     <Stack gap="lg" pb={48}>
@@ -313,23 +315,36 @@ export function BookingConfirmPage() {
               </Button>
             </Group>
           ) : null}
-          <Group align="flex-end">
-            <NumberInput
-              label="Counter offer"
-              value={counterFee}
-              onChange={(v) => setCounterFee(typeof v === 'number' ? v : 0)}
-              min={1}
-              style={{ flex: 1 }}
-            />
-            <Button variant="light" onClick={() => void counter()}>
-              Send counter
-            </Button>
-          </Group>
-          {booking.status === 'countered' ? (
-            <Button mt="md" onClick={() => void acceptCounter()}>
-              Accept counter
-            </Button>
-          ) : null}
+          {booking.status === 'pending_acceptance' ? (
+            <Group align="flex-end">
+              <NumberInput
+                label="Counter offer"
+                value={counterFee}
+                onChange={(v) => setCounterFee(typeof v === 'number' ? v : 0)}
+                min={1}
+                style={{ flex: 1 }}
+              />
+              <Button variant="light" onClick={() => void counter()}>
+                Send counter
+              </Button>
+            </Group>
+          ) : (
+            <Text c="dimmed" size="sm">
+              Counter-offer sent. Waiting for the sender to accept it.
+            </Text>
+          )}
+        </Paper>
+      ) : null}
+
+      {showRequesterCounterActions ? (
+        <Paper withBorder p="lg" radius="md">
+          <Text fw={700} mb="xs">
+            Counter-offer from traveler
+          </Text>
+          <Text size="sm" c="dimmed" mb="md">
+            The traveler proposed a new fee. Accept it to confirm the booking and continue to payment.
+          </Text>
+          <Button onClick={() => void acceptCounter()}>Accept counter</Button>
         </Paper>
       ) : null}
 

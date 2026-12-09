@@ -1,3 +1,4 @@
+import { BrandLogo } from '../../components/BrandLogo';
 import { Box, Button, Group, Progress, Stack, Text } from '@mantine/core';
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -62,9 +63,7 @@ export function OnboardingChrome({
         }}
       >
         <Group justify="space-between">
-          <Text fw={700} fz={18} c={colors.navyDeep}>
-            Tohdah
-          </Text>
+          <BrandLogo h={36} />
           <Button variant="subtle" color="gray" onClick={() => navigate('/app/traveler')}>
             Skip for now
           </Button>

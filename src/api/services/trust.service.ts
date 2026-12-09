@@ -15,6 +15,7 @@ export const trustService = {
   getBadges: (userId: string) =>
     api.get<Badge[]>(`/trust/badges/${userId}`),
 
-  verify: (field: 'email' | 'phone' | 'id' | 'selfie') =>
-    api.patch<TrustScore>('/trust/verify', { field }),
+  /** Admin only: mark a user's email/phone/ID/selfie as verified after review. */
+  verifyUser: (userId: string, field: 'email' | 'phone' | 'id' | 'selfie') =>
+    api.patch<TrustScore>(`/trust/verify/${userId}`, { field }),
 };

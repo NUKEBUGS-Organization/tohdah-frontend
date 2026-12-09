@@ -25,7 +25,7 @@ import {
 import { useState, useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ApiRequestError } from '../api/client';
-import { BrandWordmark } from '../components/BrandWordmark';
+import { BrandLogo } from '../components/BrandLogo';
 import { PublicFooter } from '../components/PublicFooter';
 import { useAuth } from '../context/AuthContext';
 import { colors } from '../theme';
@@ -169,8 +169,9 @@ export function LoginPage() {
             gap="xl"
             mih={{ base: 360, md: '100%' }}
           >
+            <BrandLogo tone="white" h={110} />
             <Title order={2} ta="center" c="white" fz={{ base: 24, sm: 28 }} fw={700}>
-              Seamless Global Logistics
+              Travel. Deliver. Earn.
             </Title>
             <Text ta="center" c={colors.slate} fz={{ base: 15, sm: 16 }} maw={420} lh={1.6}>
               Your gateway to a world of possibilities.
@@ -204,7 +205,7 @@ export function LoginPage() {
           <Box component="form" maw={448} w="100%" onSubmit={onSubmit}>
             <Stack gap={31}>
               <Stack gap={8}>
-                <BrandWordmark fz={28} />
+                <BrandLogo h={64} to="/" />
                 <Title order={1} fz={40} fw={600} c={colors.navyDeep} lh={1.2}>
                   Welcome back
                 </Title>

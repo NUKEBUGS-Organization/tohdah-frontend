@@ -26,8 +26,8 @@ messaging.onBackgroundMessage((payload) => {
 
   self.registration.showNotification(title, {
     body,
-    icon: '/favicon.svg',
-    badge: '/favicon.svg',
+    icon: '/brand/icon-512.png',
+    badge: '/brand/mark-white.png',
     data: payload.data,
   });
 });

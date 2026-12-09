@@ -33,7 +33,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { api, ApiRequestError } from '../api/client';
 import type { AuthResponse, RegisterResponse } from '../api/types';
 import { useAuth } from '../context/AuthContext';
-import { BrandWordmark } from '../components/BrandWordmark';
+import { BrandLogo } from '../components/BrandLogo';
 import { colors } from '../theme';
 
 function TrustItem({ icon, label }: { icon: ReactNode; label: string }) {
@@ -263,7 +263,7 @@ export function SignUpPage() {
       >
         <Box component="form" onSubmit={handleSubmit} maw={448} w="100%">
           <Stack gap={32}>
-            <BrandWordmark fz={28} />
+            <BrandLogo h={64} to="/" />
 
             <Stack gap={4}>
               <Title order={2} fz={16} fw={600} c={colors.navyDeep}>

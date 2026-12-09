@@ -356,9 +356,8 @@ export function ProofOfDeliveryPage() {
   });
 
   const requesterName = booking ? extractName(booking.requesterId) : 'the requester';
-  const podHint = booking?.podConfirmationCode
-    ? `Get the 6-digit code from the requester (${requesterName}'s POD code: ${booking.podConfirmationCode})`
-    : `Get the 6-digit confirmation code from ${requesterName} before submitting.`;
+  // The code is a secret held by the requester; it is never sent to the traveler.
+  const podHint = `Ask ${requesterName} for their 6-digit confirmation code at handover.`;
 
   const submit = async () => {
     if (!bookingId || !file || !code.trim()) {
@@ -1008,20 +1007,11 @@ export function TrustScorePage() {
   const { user } = useAuth();
   const userId = resolveUserId(user);
 
-  const { data: score, isLoading, error, refetch } = useApi(
+  const { data: score, isLoading, error } = useApi(
     () => (userId ? trustService.getMyScore() : Promise.resolve(null)),
     [userId],
   );
 
-  const verify = async (field: 'email' | 'phone' | 'id' | 'selfie') => {
-    try {
-      await trustService.verify(field);
-      notify.success('Verification stub applied');
-      void refetch();
-    } catch (e) {
-      notify.error(e instanceof Error ? e.message : 'Failed');
-    }
-  };
 
   return (
     <Stack>
@@ -1054,14 +1044,10 @@ export function TrustScorePage() {
           Trust score is not available yet.
         </Text>
       )}
-      <Group>
-        <Button size="xs" onClick={() => void verify('email')}>
-          Verify email (stub)
-        </Button>
-        <Button size="xs" onClick={() => void verify('phone')}>
-          Verify phone (stub)
-        </Button>
-      </Group>
+      <Text c="dimmed" size="sm">
+        Verification badges are granted by the Tohdah team after reviewing your details.
+        Contact support to get your email, phone or ID verified.
+      </Text>
     </Stack>
   );
 }
