@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import { TravelerPayoutsPage } from './payouts';
 import {
   BookingConfirmPage,
   BookingReceiptPage,
@@ -37,7 +38,6 @@ import {
   TravelerBrowseRequestsPage,
   TravelerEditTripPage,
   TravelerMatchDetailPage,
-  TravelerPayoutsPage,
   TravelerPostTripPage,
   TravelerReviewTripPage,
   TravelerSocialImpactPage,

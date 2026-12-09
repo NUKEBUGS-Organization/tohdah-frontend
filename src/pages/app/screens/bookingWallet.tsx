@@ -20,6 +20,7 @@ import {
   Timeline,
   Title,
 } from '@mantine/core';
+import { EscrowStatusCard } from '../../../components/EscrowStatusCard';
 import { Elements, CardElement, useElements, useStripe } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -301,6 +302,14 @@ export function BookingConfirmPage() {
           ))}
         </Timeline>
       </Paper>
+
+      {canTrack || ['disputed', 'cancelled'].includes(booking.status) ? (
+        <EscrowStatusCard
+          bookingId={booking._id}
+          bookingStatus={booking.status}
+          isTraveler={isTraveler}
+        />
+      ) : null}
 
       {showTravelerActions ? (
         <Paper withBorder p="lg" radius="md">

@@ -1,6 +1,7 @@
 import {
   Avatar,
   Badge,
+  Box,
   Button,
   FileInput,
   Group,
@@ -16,6 +17,7 @@ import {
   Timeline,
   Title,
 } from '@mantine/core';
+import { EscrowStatusCard } from '../../../components/EscrowStatusCard';
 import { useForm } from '@mantine/form';
 import { IconSend } from '@tabler/icons-react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -116,6 +118,7 @@ export function TrackingLivePage() {
     setActionLoading(true);
     try {
       await bookingsService.complete(bookingId);
+      void queryClient.invalidateQueries({ queryKey: ['booking-escrow', bookingId] });
       notify.success('Delivery confirmed!');
       await queryClient.invalidateQueries({ queryKey: ['bookings'] });
       navigate(`/app/reviews/new?bookingId=${encodeURIComponent(bookingId)}`);
@@ -232,6 +235,14 @@ export function TrackingLivePage() {
         </Button>
       ) : null}
 
+      <Box mt="xl">
+        <EscrowStatusCard
+          bookingId={bookingId}
+          bookingStatus={booking.status}
+          isTraveler={isTraveler}
+        />
+      </Box>
+
       {isRequester && booking.status === 'delivered' ? (
         <Button
           color="green"
@@ -241,7 +252,7 @@ export function TrackingLivePage() {
           loading={actionLoading}
           onClick={() => void handleComplete()}
         >
-          Confirm delivery
+          Confirm delivery &amp; release payment
         </Button>
       ) : null}
 

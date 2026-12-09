@@ -15,6 +15,7 @@ import {
   IconActivity,
   IconAffiliate,
   IconBuildingCommunity,
+  IconCash,
   IconCreditCard,
   IconLayoutDashboard,
   IconScale,
@@ -39,6 +40,7 @@ function AdminNavLinks() {
     { path: '/admin', label: 'Dashboard', icon: IconLayoutDashboard, exact: true },
     { path: '/admin/users', label: 'Users', icon: IconUsers, exact: false },
     { path: '/admin/payments', label: 'Payments', icon: IconCreditCard, exact: false },
+    { path: '/admin/payouts', label: 'Payouts & escrow', icon: IconCash, exact: false },
     { path: '/admin/monitor', label: 'Monitoring', icon: IconActivity, exact: false },
     { path: '/admin/settings', label: 'Settings', icon: IconSettings, exact: false },
   ];

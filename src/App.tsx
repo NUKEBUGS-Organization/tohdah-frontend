@@ -26,6 +26,7 @@ import { AdminPaymentsPage } from './pages/admin/AdminPaymentsPage';
 import { AdminSettingsPlaceholderPage } from './pages/admin/AdminSettingsPlaceholderPage';
 import { AdminCommunityImpactPage } from './pages/admin/AdminCommunityImpactPage';
 import { AdminDisputesPage } from './pages/admin/AdminDisputesPage';
+import { AdminPayoutsPage } from './pages/admin/AdminPayoutsPage';
 import { AdminReferralLoyaltyPage } from './pages/admin/AdminReferralLoyaltyPage';
 import { AdminSponsorshipPartnersPage } from './pages/admin/AdminSponsorshipPartnersPage';
 import { AdminSupportModerationPage } from './pages/admin/AdminSupportModerationPage';
@@ -65,6 +66,7 @@ export default function App() {
           <Route index element={<AdminDashboardPage />} />
           <Route path="users" element={<AdminUsersPage />} />
           <Route path="payments" element={<AdminPaymentsPage />} />
+          <Route path="payouts" element={<AdminPayoutsPage />} />
           <Route path="monitor" element={<AdminMonitorPage />} />
           <Route path="disputes" element={<AdminDisputesPage />} />
           <Route path="support" element={<AdminSupportModerationPage />} />
