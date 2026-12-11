@@ -260,11 +260,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setAccessToken(accessToken);
       setRefreshToken(refreshToken);
 
-      const me = await api.get<User>('/auth/me');
+      // Never leave the "Completing sign in" screen spinning: give up on errors or after 20s.
+      let timer: number | undefined;
+      const me = await Promise.race([
+        api.get<User>('/auth/me'),
+        new Promise<null>((resolve) => {
+          timer = window.setTimeout(() => resolve(null), 20_000);
+        }),
+      ])
+        .catch(() => null)
+        .finally(() => window.clearTimeout(timer));
       if (!me?.id) {
         clearTokens();
         setUser(null);
-        notify.error('Could not load your profile.');
+        notify.error('Google sign-in could not be completed. Please try again.');
         navigate('/login', { replace: true });
         return;
       }

@@ -26,7 +26,7 @@ messaging.onBackgroundMessage((payload) => {
 
   self.registration.showNotification(title, {
     body,
-    icon: '/brand/icon-512.png',
+    icon: '/brand/favicon.png',
     badge: '/brand/mark-white.png',
     data: payload.data,
   });
